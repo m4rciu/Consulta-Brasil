@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta Brasil</title>
+  <meta name="description" content="Consulta de CEP, feriados nacionais e cidades por DDD com a BrasilAPI.">
+  <!-- caminhos RELATIVOS (sem / no início): funcionam em usuario.github.io/repositorio/ -->
+  <link rel="stylesheet" href="style.css">
+  <!-- sem favicon.ico o navegador pede um e o console mostra 404 -->
+  <link rel="icon" href="data:,">
+
+  <!-- axios pela CDN: versão fixa + integrity (SRI). Se o arquivo da CDN
+       for alterado, o navegador se recusa a executá-lo. -->
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"
+          integrity="sha384-jLwhcmGu/RL8PSTUEl/559f8QVLL4QqM+HBvoZlt4F7XCdsdoDGAwW4nPFfoM7lU"
+          crossorigin="anonymous"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>Consulta Brasil</h1>
+    <p>Dados públicos da <a href="https://brasilapi.com.br/docs" target="_blank" rel="noopener">BrasilAPI</a></p>
+  </header>
+
+  <main class="grade">
+    <section class="cartao">
+      <h2>Endereço pelo CEP</h2>
+      <p class="etiqueta">Desafios 2 e 3 • fetch</p>
+      <form id="form-cep" class="busca">
+        <label for="cep">CEP</label>
+        <input id="cep" name="cep" placeholder="01310-100" inputmode="numeric" maxlength="9" autocomplete="off">
+        <button type="submit">Buscar</button>
+      </form>
+      <p id="endereco" class="saida" aria-live="polite">Digite um CEP e clique em Buscar.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Feriados nacionais</h2>
+      <p class="etiqueta">Desafio 4 • fetch + lista</p>
+      <form id="form-feriados" class="busca">
+        <label for="ano">Ano</label>
+        <input id="ano" name="ano" type="number" value="2026">
+        <button type="submit">Buscar</button>
+      </form>
+      <p id="total-feriados" class="saida" aria-live="polite">Escolha um ano.</p>
+      <ul id="feriados" class="lista"></ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Cidades pelo DDD</h2>
+      <p class="etiqueta">Desafio 5 • axios</p>
+      <form id="form-ddd" class="busca">
+        <label for="ddd">DDD</label>
+        <input id="ddd" name="ddd" placeholder="11" inputmode="numeric" maxlength="2" autocomplete="off">
+        <button type="submit">Buscar</button>
+      </form>
+      <p id="resumo-ddd" class="saida" aria-live="polite">Digite um DDD.</p>
+      <ul id="cidades" class="lista colunas"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape">Aula 7 • Programação Front-End • Consulta Brasil publicado na web</footer>
+</body>
+</html>

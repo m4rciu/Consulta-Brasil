@@ -1,0 +1,78 @@
+/* Consulta Brasil - estilo (pronto, não precisa mexer) */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.topo {
+  background: #0f172a;
+  color: #fff;
+  padding: 24px 32px;
+}
+.topo h1 { margin: 0 0 4px; font-size: 1.8rem; }
+.topo p { margin: 0; color: #cbd5e1; }
+.topo a { color: #93c5fd; }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 24px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cartao {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+.cartao h2 { margin: 0; font-size: 1.25rem; }
+.etiqueta { margin: 4px 0 16px; color: #64748b; font-size: 0.85rem; }
+
+.busca { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.busca label { font-weight: 600; }
+.busca input {
+  flex: 1;
+  min-width: 100px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+.busca button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+.busca button:disabled { background: #94a3b8; cursor: wait; }
+
+.saida {
+  margin: 16px 0 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+}
+.saida.info { background: #eff6ff; color: #1d4ed8; }
+.saida.ok { background: #f0fdf4; color: #15803d; font-weight: 600; }
+.saida.erro { background: #fff1f2; color: #be123c; font-weight: 600; }
+
+.lista { margin: 0; padding-left: 20px; max-height: 320px; overflow-y: auto; }
+.lista li { padding: 3px 0; }
+.lista.colunas { columns: 2; font-size: 0.9rem; }
+
+/* Aula 6: #64748b sobre #f1f5f9 dava 4.34:1 (axe); #475569 dá 6.92:1 */
+.rodape { text-align: center; color: #475569; padding: 16px; font-size: 0.85rem; }
+
+/* Aula 6: contorno de foco visível para quem navega pelo teclado */
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
